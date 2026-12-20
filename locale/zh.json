@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "额度页脚",
+    "description": "在侧栏底部用彩色圆环显示 Codex 与 Antigravity 的 5 小时/每周已用与剩余额度，详情默认折叠。"
+  }
+}

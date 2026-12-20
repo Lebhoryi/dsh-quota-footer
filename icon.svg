@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Quota rings">
+  <rect width="64" height="64" rx="14" fill="#F1F3FC"/>
+  <circle cx="25" cy="32" r="14" fill="none" stroke="#C9D9FA" stroke-width="7"/>
+  <circle cx="25" cy="32" r="14" fill="none" stroke="#7AA7F2" stroke-width="7"
+          stroke-linecap="round" stroke-dasharray="56 88" transform="rotate(-90 25 32)"/>
+  <circle cx="43" cy="32" r="14" fill="none" stroke="#F9D3DF" stroke-width="7"/>
+  <circle cx="43" cy="32" r="14" fill="none" stroke="#F4A6C0" stroke-width="7"
+          stroke-linecap="round" stroke-dasharray="63 88" transform="rotate(-90 43 32)"/>
+</svg>
