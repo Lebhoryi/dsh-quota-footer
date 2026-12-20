@@ -192,6 +192,7 @@ window.__ModuleLoader__.load({
           clearTimeout(timer)
           const mine = new AbortController()
           controller = mine
+          let refreshing = false
           timer = setTimeout(() => mine.abort(), 30_000)
           try {
             const response = await fetch(USAGE_URL, {
@@ -200,6 +201,7 @@ window.__ModuleLoader__.load({
               signal: mine.signal,
             })
             if (!response.ok) throw new Error('HTTP ' + response.status)
+            refreshing = response.headers.get('x-quota-footer-refreshing') === '1'
             const data = await response.json()
             if (disposed || mine.signal.aborted) return
             if (!isObject(data)) throw new Error('响应不是 JSON 对象')
@@ -215,10 +217,14 @@ window.__ModuleLoader__.load({
             clearTimeout(timer)
             controller = null
             if (!disposed) {
-              nextRefresh = Date.now() + REFRESH_MS
+              // Stale data is painted immediately while the Host refreshes in
+              // the background. Check again shortly so the rings become fresh
+              // without waiting for the normal 60-second cadence.
+              const delay = refreshing ? 1_500 : REFRESH_MS
+              nextRefresh = Date.now() + delay
               timer = setTimeout(() => {
                 if (!document.hidden) load()
-              }, REFRESH_MS)
+              }, delay)
             }
           }
         }

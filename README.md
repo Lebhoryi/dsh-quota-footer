@@ -56,6 +56,13 @@ DeepSeek Harness Web 侧栏（`sidebar.footer.action`）额度展示插件：默
 - 已通过插件管理器安装到 `web` profile（`dsh-quota-footer@0.1.0`）。
 - 已在 Web GUI 确认左下角渲染、`/quota-footer/usage` 返回真实数据；60 秒缓存与自动刷新由客户端定时器驱动。
 
+## 性能
+
+- 最后一次可用快照同时放在内存和 `~/.dsh/quota-footer-cache.json`（`0600`）。Host 重启后首个请求可直接读取磁盘快照，不等待外部 CLI。
+- 缓存过期时立即返回旧快照，同时后台只跑一个刷新；响应带 `x-quota-footer-refreshing: 1`，客户端短间隔复查，刷新完成后自动换成新数据。
+- 同一时刻的并发请求共享一个采集 promise，不会重复启动 `codex` / `agy`。
+- 本机实测：`codex` 约 0.87s、`agy` 约 5.15s，并行采集约 5.7s。缓存命中约 3ms；Host 重载后首个请求约 1ms；旧快照返回后约 6s 更新为新快照。外部额度刷新本身仍需约 5.7s。
+
 ## License
 
 [MIT](LICENSE) © 2026 Lebhoryi
