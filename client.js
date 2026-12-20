@@ -124,7 +124,7 @@ window.__ModuleLoader__.load({
       const loading = state.status === 'loading'
       const valid = isObject(provider) && provider.ok === true
       const { short, weekly } = valid ? windowsOf(provider) : {}
-      const meters = [meter(short, '5h'), meter(weekly, 'week')]
+      const meters = [meter(short, '5h'), meter(weekly, '1w')]
       const available = meters.some((item) => item.remaining != null)
       const error = state.error || provider?.error
       return {
