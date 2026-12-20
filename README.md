@@ -1,5 +1,7 @@
 # dsh-quota-footer
 
+> 由 DSH Agent 生成。
+
 DeepSeek Harness Web 侧栏（`sidebar.footer.action`）额度展示插件：默认用浅蓝 / 浅粉粗圆环表示 Codex 与 Antigravity 的 5 小时/每周已用与剩余额度，点击可展开数字详情；挂载时加载、每 60 秒自动刷新。
 
 > 当前为本地开发版本：已安装到 `web` profile，并接入真实采集数据。
@@ -53,3 +55,7 @@ DeepSeek Harness Web 侧栏（`sidebar.footer.action`）额度展示插件：默
 - `lib/collect.mjs` 已实现，`node --test test/collect.test.mjs` 4/4 通过。
 - 已通过插件管理器安装到 `web` profile（`dsh-quota-footer@0.1.0`）。
 - 已在 Web GUI 确认左下角渲染、`/quota-footer/usage` 返回真实数据；60 秒缓存与自动刷新由客户端定时器驱动。
+
+## License
+
+[MIT](LICENSE) © 2026 Lebhoryi

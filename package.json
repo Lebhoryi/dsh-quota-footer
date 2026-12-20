@@ -2,7 +2,8 @@
   "name": "dsh-quota-footer",
   "version": "0.1.0",
   "private": true,
-  "description": "Shows Codex and agy remaining and used quota in the DSH sidebar footer.",
+  "description": "DSH Agent generated — shows Codex and Antigravity quota as colored rings in the DSH sidebar footer.",
+  "license": "MIT",
   "type": "module",
   "exports": {
     ".": "./index.js",
